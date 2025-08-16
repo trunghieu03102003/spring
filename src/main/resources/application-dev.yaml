@@ -1,0 +1,43 @@
+spring:
+  config:
+    activate:
+      on-profile: dev
+  devtools:
+    add-properties: true
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: 123456
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update   # hoặc validate, create, create-drop tùy nhu cầu
+    show-sql: true       # in câu SQL ra console
+    properties:
+      hibernate:
+        format_sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+  sendgrid:
+    api-key: ${SENDGRID_API_KEY}
+    from-email: hieukoixyz123@gmail.com
+    templateId: d-4ec056a1dddc4a2f80058cf3e44b9ec9
+    verificationLink: http://localhost:8080/user/confirm-email
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+openapi:
+  service:
+    api-docs: backend-service
+    server: http://localhost:${server.port}
+    title: Backend service
+    version: 1.0.0
+
+jwt:
+  expiryminustes: 5
+  expirDay : 14
+  accessKey: 3Xec5jYHFEdDdrI9oUVjesHor7e9NS8C/LItLiwOPvQ=
+  refreshKey: Yfr/mXAA3PhdGpyFDF6WX2DZuLKrlmztAGtNBn7kK2Q=
